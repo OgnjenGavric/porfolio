@@ -1,993 +1,1555 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--=============== FAVICON ===============-->
+    <link
+      rel="shortcut icon"
+      href="../assets/img/favicon/favicon-16x16.png"
+      type="image/x-icon"
+    />
 
-  <!--=============== FAVICON ===============-->
-  <link rel="shortcut icon" href="../assets/img/favicon/favicon-16x16.png" type="image/x-icon" />
+    <!--=============== REMIX ICONS ===============-->
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
 
-  <!--=============== REMIX ICONS ===============-->
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <!--=============== CSS ===============-->
+    <!-- minify -->
+    <link
+      href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
 
-  <!--=============== CSS ===============-->
-  <!-- minify -->
-  <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/styles.css" />
+    <!--=============== PWA ===============-->
+    <link rel="manifest" href="../manifest.json" />
+    <meta name="theme-color" content="#4a00e0" />
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((reg) => console.log('Service Worker registered', reg))
+            .catch((err) =>
+              console.log('Service Worker registration failed', err),
+            );
+        });
+      }
+    </script>
 
-  <!--=============== PWA ===============-->
-  <link rel="manifest" href="../manifest.json">
-  <meta name="theme-color" content="#4a00e0">
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js')
-          .then(reg => console.log('Service Worker registered', reg))
-          .catch(err => console.log('Service Worker registration failed', err));
-      });
-    }
-  </script>
+    <title>
+      Ognjen Gavrić – Web Development & Applications | Front-end Developer
+    </title>
 
-  <title>Ognjen Gavrić – Web Development & Applications | Front-end Developer</title>
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta
+      name="description"
+      content="Professional development of websites, web applications, and React projects. Ognjen Gavrić – 7+ years of experience, 25+ completed projects. Contact me today."
+    />
 
-  <meta name="description"
-    content="Professional development of websites, web applications, and React projects. Ognjen Gavrić – 7+ years of experience, 25+ completed projects. Contact me today." />
+    <meta
+      name="keywords"
+      content="web developer Tivat, website creation Montenegro, web development Tivat, React Montenegro, Porto Montenegro"
+    />
 
-  <meta name="keywords"
-    content="web developer Tivat, website creation Montenegro, web development Tivat, React Montenegro, Porto Montenegro" />
+    <!-- Google / Search Engine -->
+    <meta itemprop="name" content="Ognjen Gavrić – Web Developer Tivat" />
+    <meta
+      itemprop="description"
+      content="Professional development of websites and web applications in Tivat, Montenegro. 7+ years of experience, 25+ projects."
+    />
+    <meta
+      itemprop="image"
+      content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg"
+    />
 
-  <!-- Google / Search Engine -->
-  <meta itemprop="name" content="Ognjen Gavrić – Web Developer Tivat" />
-  <meta itemprop="description"
-    content="Professional development of websites and web applications in Tivat, Montenegro. 7+ years of experience, 25+ projects." />
-  <meta itemprop="image" content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg" />
+    <!-- Open Graph / Facebook -->
+    <meta property="og:url" content="https://ognjen.starprofiles.eu/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ognjen Gavrić – Web Developer Tivat" />
+    <meta
+      property="og:description"
+      content="Web development in Tivat, Montenegro. 7+ years of experience, 25+ projects. Contact me today!"
+    />
+    <meta
+      property="og:image"
+      content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg"
+    />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:url" content="https://ognjen.starprofiles.eu/en/" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Ognjen Gavrić – Web Developer Tivat" />
-  <meta property="og:description"
-    content="Web development in Tivat, Montenegro. 7+ years of experience, 25+ projects. Contact me today!" />
-  <meta property="og:image" content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ognjen Gavrić – Web Developer Tivat" />
+    <meta
+      name="twitter:description"
+      content="Web development in Tivat, Montenegro. React, JavaScript, modern design."
+    />
+    <meta
+      name="twitter:image"
+      content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Ognjen Gavrić – Web Developer Tivat",
+        "description": "Web development and applications for businesses in Tivat and Montenegro",
+        "url": "https://ognjen.starprofiles.eu/en/",
+        "email": "ognjen.gavric@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tivat",
+          "addressCountry": "ME"
+        },
+        "areaServed": ["Tivat", "Kotor", "Budva", "Podgorica", "Montenegro"],
+        "knowsAbout": [
+          "Web Development",
+          "Web Applications",
+          "React",
+          "JavaScript"
+        ]
+      }
+    </script>
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ognjen Gavrić – Web Developer Tivat" />
-  <meta name="twitter:description" content="Web development in Tivat, Montenegro. React, JavaScript, modern design." />
-  <meta name="twitter:image" content="https://ognjen.starprofiles.eu/assets/img/olja-ai.jpg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "Ognjen Gavrić – Web Developer Tivat",
-    "description": "Web development and applications for businesses in Tivat and Montenegro",
-    "url": "https://ognjen.starprofiles.eu/en/",
-    "email": "ognjen.gavric@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Tivat",
-      "addressCountry": "ME"
-    },
-    "areaServed": ["Tivat", "Kotor", "Budva", "Podgorica", "Montenegro"],
-    "knowsAbout": ["Web Development", "Web Applications", "React", "JavaScript"]
-  }
-  </script>
+    <!-- hreflang – language versions -->
+    <link
+      rel="alternate"
+      hreflang="sr"
+      href="https://ognjen.starprofiles.eu/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://ognjen.starprofiles.eu/en/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://ognjen.starprofiles.eu/ru/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://ognjen.starprofiles.eu/"
+    />
+  </head>
 
-  <!-- hreflang – language versions -->
-  <link rel="alternate" hreflang="sr" href="https://ognjen.starprofiles.eu/" />
-  <link rel="alternate" hreflang="en" href="https://ognjen.starprofiles.eu/en/" />
-  <link rel="alternate" hreflang="ru" href="https://ognjen.starprofiles.eu/ru/" />
-  <link rel="alternate" hreflang="x-default" href="https://ognjen.starprofiles.eu/" />
-</head>
+  <body>
+    <!--========== Page Transition Overlay ==========-->
+    <div class="page-transition-overlay"></div>
 
-<body>
-  <!--========== Page Transition Overlay ==========-->
-  <div class="page-transition-overlay"></div>
+    <!--=============== HEADER ===============-->
 
-  <!--=============== HEADER ===============-->
+    <header class="profile container section">
+      <div class="profile__container grid">
+        <div class="inner">
+          <div class="logo">
+            <a href="../new/new-index.html" class="legacy-site-link"
+              >NEW<span>VERSION</span> <i class="ri-arrow-right-up-line"></i
+            ></a>
+            &nbsp;&nbsp;
+            <a
+              href="https://ognjen.starprofiles.eu/"
+              class="legacy-site-link"
+              title="Srpska verzija"
+              >🇷🇸 SR</a
+            >
+            &nbsp;&nbsp;
+            <a
+              href="https://ognjen.starprofiles.eu/ru/index.html"
+              class="legacy-site-link"
+              title="Русская версия"
+              >🇷🇺 RU</a
+            >
+          </div>
 
-  <header class="profile container section">
-
-    <div class="profile__container grid">
-      <div class="inner">
-
-        <div class="logo">
-          <a href="../new/new-index.html" class="legacy-site-link">NEW<span>VERSION</span> <i
-              class="ri-arrow-right-up-line"></i></a>
-          &nbsp;&nbsp;
-          <a href="https://ognjen.starprofiles.eu/" class="legacy-site-link" title="Srpska verzija">🇷🇸 SR</a>
-          &nbsp;&nbsp;
-          <a href="https://ognjen.starprofiles.eu/ru/index.html" class="legacy-site-link" title="Русская версия">🇷🇺
-            RU</a>
-        </div>
-
-        <div>
-          <!-- Theme button -->
-          <i class="ri-moon-line change-theme" id="theme-button"></i>
-        </div>
-      </div>
-
-      <div class="profile__header">
-        <h1 class="profile__name">Ognjen Gavrić</h1>
-        <h3 class="profile__profession">Front-End Developer</h3>
-      </div>
-
-      <!-- Balloon 'is-dark'  -->
-      <section class="nes-container is-dark">
-        <section class="message-list">
-          <section class="message -left">
-            <!-- Balloon -->
-            <div class="nes-balloon from-left is-dark">
-              <p>Professional website &amp; app development
-                for businesses in Tivat, Montenegro &amp; the region.</p>
-            </div>
-            <i class="nes-bcrikko"></i>
-          </section>
-
-          <section class="message -right">
-            <!-- Balloon -->
-            <div class="nes-balloon from-left is-dark">
-              <p>
-                Years of experience in web design &amp; AI
-                <br />
-                25+ completed projects
-              </p>
-            </div>
-            <i class="nes-bcrikko"></i>
-          </section>
-        </section>
-      </section>
-      <div class="profile__data">
-        <div class="nes-balloon from-left nes-pointer">
-          <h2 class="profile__name">Ognjen Olja Gavric</h2>
-        </div>
-        <div class="nes-balloon from-left nes-pointer">
-          <h3 class="profile__profession">Front-End Developer</h3>
-        </div>
-        <div class="nes-balloon balloon__profile-img">
-          <img src="../assets/img/olja-ai.jpg" class="profile__img" alt="Ognjen Gavrić" />
-        </div>
-
-        <ul class="profile__social">
-          <a href="https://www.instagram.com/gavrico/" target="_blank" rel="noopener noreferrer"
-            class="profile__social-link">
-            <i class="nes-icon instagram is-medium"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/ognjen-gavric-3a93886b/" target="_blank" rel="noopener noreferrer"
-            class="profile__social-link">
-            <i class="nes-icon linkedin is-medium"></i>
-          </a>
-          <a href="https://github.com/OgnjenGavric/" target="_blank" rel="noopener noreferrer"
-            class="profile__social-link">
-            <i class="nes-icon github is-medium"></i>
-          </a>
-        </ul>
-      </div>
-
-      <div class="profile__info grid">
-        <div class="profile__info-group">
-          <h3 class="profile__info-number">7</h3>
-          <p class="profile__info-description">
-            Years of <br />
-            work
-          </p>
-        </div>
-        <div class="profile__info-group">
-          <h3 class="profile__info-number">+25</h3>
-          <p class="profile__info-description">
-            Completed <br />
-            projects
-          </p>
-        </div>
-        <div class="profile__info-group">
-          <h3 class="profile__info-number">96</h3>
-          <p class="profile__info-description">
-            Satisfied <br />
-            customers
-          </p>
-        </div>
-      </div>
-
-      <!--=============== AREAS SERVED ===============-->
-      <section class="areas-served container section" id="areas" style="margin-top: 2rem;">
-        <div class="nes-container with-title is-centered">
-          <p class="title">Areas Served</p>
-          <div class="areas__grid grid"
-            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
-            <div class="area-item" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-              <i class="ri-map-pin-line" style="font-size: 1.5rem;"></i>
-              <span style="font-size: 0.8rem;">Tivat (Porto Montenegro)</span>
-            </div>
-            <div class="area-item" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-              <i class="ri-map-pin-line" style="font-size: 1.5rem;"></i>
-              <span style="font-size: 0.8rem;">Kotor &amp; Budva</span>
-            </div>
-            <div class="area-item" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-              <i class="ri-map-pin-line" style="font-size: 1.5rem;"></i>
-              <span style="font-size: 0.8rem;">Herceg Novi</span>
-            </div>
-            <div class="area-item" style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-              <i class="ri-map-pin-line" style="font-size: 1.5rem;"></i>
-              <span style="font-size: 0.8rem;">Region &amp; International</span>
-            </div>
+          <div>
+            <!-- Theme button -->
+            <i class="ri-moon-line change-theme" id="theme-button"></i>
           </div>
         </div>
-      </section>
 
-      <div class="profile__buttons">
-        <div class="profile__buttons-small">
-          <!-- Insert a real number plus country code -->
-          <a href="https://api.whatsapp.com/send?phone=38765365304&text=Hello, I would like more information about your web development services!"
-            target="_blank" rel="noopener noreferrer" type="button" class="nes-btn">
-            <i class="nes-icon whatsapp is-large"></i>
-          </a>
-          <a href="sms:+38765365304?&body=Hello%2C%20I%20would%20like%20to%20consult%20with%20you%20about%20programming%20a%20website..."
-            target="_blank" rel="noopener noreferrer" type="button" class="nes-btn">
-            <i class="nes-phone"></i>
-          </a>
-          <a href="mailto:ognjen.gavric@gmail.com" target="_blank" rel="noopener noreferrer" type="button"
-            class="nes-btn">
-            <i class="nes-icon gmail is-large"></i>
-          </a>
+        <div class="profile__header">
+          <h1 class="profile__name">Ognjen Gavrić</h1>
+          <h3 class="profile__profession">Front-End Developer</h3>
         </div>
 
-        <div>ognjen.gavric@gmail.com</div>
-        <br />
-        <!-- My CV -->
-        <!-- <a download="" href="../assets/pdf/CV-Ognjen-Gavric-Eng.pdf" class="nes-btn" target="_blank"
+        <!-- Balloon 'is-dark'  -->
+        <section class="nes-container is-dark">
+          <section class="message-list">
+            <section class="message -left">
+              <!-- Balloon -->
+              <div class="nes-balloon from-left is-dark">
+                <p>
+                  Professional website &amp; app development for businesses in
+                  Tivat, Montenegro &amp; the region.
+                </p>
+              </div>
+              <i class="nes-bcrikko"></i>
+            </section>
+
+            <section class="message -right">
+              <!-- Balloon -->
+              <div class="nes-balloon from-left is-dark">
+                <p>
+                  Years of experience in web design &amp; AI
+                  <br />
+                  25+ completed projects
+                </p>
+              </div>
+              <i class="nes-bcrikko"></i>
+            </section>
+          </section>
+        </section>
+        <div class="profile__data">
+          <div class="nes-balloon from-left nes-pointer">
+            <h2 class="profile__name">Ognjen Olja Gavric</h2>
+          </div>
+          <div class="nes-balloon from-left nes-pointer">
+            <h3 class="profile__profession">Front-End Developer</h3>
+          </div>
+          <div class="nes-balloon balloon__profile-img">
+            <img
+              src="../assets/img/olja-ai.jpg"
+              class="profile__img"
+              alt="Ognjen Gavrić"
+            />
+          </div>
+
+          <ul class="profile__social">
+            <a
+              href="https://www.instagram.com/gavrico/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile__social-link"
+            >
+              <i class="nes-icon instagram is-medium"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/ognjen-gavric-3a93886b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile__social-link"
+            >
+              <i class="nes-icon linkedin is-medium"></i>
+            </a>
+            <a
+              href="https://github.com/OgnjenGavric/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile__social-link"
+            >
+              <i class="nes-icon github is-medium"></i>
+            </a>
+          </ul>
+        </div>
+
+        <div class="profile__info grid">
+          <div class="profile__info-group">
+            <h3 class="profile__info-number">7</h3>
+            <p class="profile__info-description">
+              Years of <br />
+              work
+            </p>
+          </div>
+          <div class="profile__info-group">
+            <h3 class="profile__info-number">+25</h3>
+            <p class="profile__info-description">
+              Completed <br />
+              projects
+            </p>
+          </div>
+          <div class="profile__info-group">
+            <h3 class="profile__info-number">96</h3>
+            <p class="profile__info-description">
+              Satisfied <br />
+              customers
+            </p>
+          </div>
+        </div>
+
+        <!--=============== AREAS SERVED ===============-->
+        <section
+          class="areas-served container section"
+          id="areas"
+          style="margin-top: 2rem"
+        >
+          <div class="nes-container with-title is-centered">
+            <p class="title">Areas Served</p>
+            <div
+              class="areas__grid grid"
+              style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+              "
+            >
+              <div
+                class="area-item"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <i class="ri-map-pin-line" style="font-size: 1.5rem"></i>
+                <span style="font-size: 0.8rem">Tivat (Porto Montenegro)</span>
+              </div>
+              <div
+                class="area-item"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <i class="ri-map-pin-line" style="font-size: 1.5rem"></i>
+                <span style="font-size: 0.8rem">Kotor &amp; Budva</span>
+              </div>
+              <div
+                class="area-item"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <i class="ri-map-pin-line" style="font-size: 1.5rem"></i>
+                <span style="font-size: 0.8rem">Herceg Novi</span>
+              </div>
+              <div
+                class="area-item"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  gap: 0.5rem;
+                "
+              >
+                <i class="ri-map-pin-line" style="font-size: 1.5rem"></i>
+                <span style="font-size: 0.8rem"
+                  >Region &amp; International</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="profile__buttons">
+          <div class="profile__buttons-small">
+            <!-- Insert a real number plus country code -->
+            <a
+              href="https://api.whatsapp.com/send?phone=38765365304&text=Hello, I would like more information about your web development services!"
+              target="_blank"
+              rel="noopener noreferrer"
+              type="button"
+              class="nes-btn"
+            >
+              <i class="nes-icon whatsapp is-large"></i>
+            </a>
+            <a
+              href="sms:+38765365304?&body=Hello%2C%20I%20would%20like%20to%20consult%20with%20you%20about%20programming%20a%20website..."
+              target="_blank"
+              rel="noopener noreferrer"
+              type="button"
+              class="nes-btn"
+            >
+              <i class="nes-phone"></i>
+            </a>
+            <a
+              href="mailto:ognjen.gavric@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              type="button"
+              class="nes-btn"
+            >
+              <i class="nes-icon gmail is-large"></i>
+            </a>
+          </div>
+
+          <div>ognjen.gavric@gmail.com</div>
+          <br />
+          <!-- My CV -->
+          <!-- <a download="" href="../assets/pdf/CV-Ognjen-Gavric-Eng.pdf" class="nes-btn" target="_blank"
           rel="noopener noreferrer" type="button">
           Download CV - Eng<i class="ri-download-line"></i>
         </a>
         <br /> -->
-        <!-- My Biography -->
-        <a download="" href="../assets/pdf/Biografija-Ognjen-Gavric.pdf" class="nes-btn" target="_blank"
-          rel="noopener noreferrer" type="button">
-          Download CV <i class="ri-download-line"></i>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!--=============== MAIN ===============-->
-  <main class="main">
-    <section class="filters container">
-      <!--=============== FILTERS TABS ===============-->
-      <ul class="filters__content">
-        <button class="filters__button filter-tab-active" data-target="#projects">
-          My Projects <i class="nes-mario"></i>
-        </button>
-
-        <button class="filters__button" data-target="#skills">
-          Education &amp; Skills <i class="nes-octocat animate"></i>
-        </button>
-      </ul>
-
-      <div class="filters__sections">
-        <!--=============== PROJECTS ===============-->
-        <div class="projects__content grid filters__active" data-content id="projects">
-          <article class="projects__card message-list">
-            <img src="../assets/img/medico22.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Graphic</span>
-                <h3 class="projects__title">Medico22</h3>
-                <a href="https://www.medico22.at/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card message-list">
-            <img src="../assets/img/football-positioning-analyzer.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & AI</span>
-                <h3 class="projects__title"> V1 - AI Football Positioning Analyzer</h3>
-                <a href="https://pro-coach-delta.vercel.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card message-list">
-            <img src="../assets/img/football-positioning-analyzer.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & AI</span>
-                <h3 class="projects__title"> V2 - AI Football Tactic Board</h3>
-                <a href="https://tactic-board-beige.vercel.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card message-list">
-            <img src="../assets/img/fleet-track.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & AI</span>
-                <h3 class="projects__title">Fleet Tracker</h3>
-                <a href="https://fleet-tracker-alpha.vercel.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/ai-coach-hero.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web App</span>
-                <h3 class="projects__title">AI Career Coach</h3>
-                <a href="https://ai-career-coach-eta.vercel.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/tondo-tivat.jpg"
-              alt="Tondo Tivat luxury apartment website – built by Ognjen Gavrić, web developer Tivat Montenegro"
-              class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web – Tivat, Montenegro</span>
-                <h3 class="projects__title">Tondo Tivat – Luxury Apartments</h3>
-                <a href="https://tondotivat.starprofiles.eu/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/starprofiles.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">STAR Profiles</h3>
-                <a href="https://starprofiles.eu/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/freejack-tivat.jpg"
-              alt="Freejack Smart Home website Tivat Montenegro – designed by Ognjen Gavrić web developer"
-              class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web – Tivat, Montenegro</span>
-                <h3 class="projects__title">Freejack – Smart Home Tivat</h3>
-                <a href="https://connected-lifestyle.netlify.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/Bokeski-Forum-Sun.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Graphic</span>
-                <h3 class="projects__title">„Bokeški Forum”</h3>
-                <a href="https://bokeski-forum.netlify.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/vikendica-ML.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Graphic</span>
-                <h3 class="projects__title">Holiday Home "M&L"</h3>
-                <a href="https://vikendica.vercel.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/nibs.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Graphic</span>
-                <h3 class="projects__title">NIBS d.o.o.</h3>
-                <a href="https://nibs.pro/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/hanex-gmbh.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">HANEX GMBH</h3>
-                <a href="https://hanex-gmbh.de/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/orkbl.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">ORK "BL"</h3>
-                <a href="http://www.skolarukometabl.ba/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/uizznr.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Graphic</span>
-                <h3 class="projects__title">UIZZNR BL</h3>
-                <a href="https://uizznr.com/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/dr-lazarevic.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">
-                  ZU „Prof. dr Aleksandar Lazarević”
-                </h3>
-                <a href="https://dr-lazarevic.com/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/freejack.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Freejack Connected Lifestyle</h3>
-                <a href="https://www.freejack.me/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/brossco.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">BrossCo d.o.o.</h3>
-                <a href="https://brossco.net/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/teodul.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">"Teodul" Medicinal herbs</h3>
-                <a href="https://ljekovitobiljeteodul.com/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/vidrakeramika.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Vidra Keramika</h3>
-                <a href="https://vidrakeramika.com/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/rcagronet-ba.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Design</span>
-                <h3 class="projects__title">RC ARGONET</h3>
-                <a href="https://rcagronet-ba.vercel.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/kast-house.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Design</span>
-                <h3 class="projects__title">
-                  KAST HOUSE</h3>
-                <a href="https://kast-house.com/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/veranda-radio.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web & Design</span>
-                <h3 class="projects__title">
-                  Veranda Radio</h3>
-                <a href="https://veranda-radio.vercel.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/eat-n-split.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Eat n' Split App</h3>
-                <a href="https://eat-n-split-olja.netlify.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/travel-app.png" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Travel App - notes</h3>
-                <a href="https://putna-lista.netlify.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/the-wild-oasis.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">
-                  MNE The Wild Oasis - dashboard
-                </h3>
-                <a href="https://mne-the-wild-oasis.netlify.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/Chatbot-Olja-Zap.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Chatbot Olja</h3>
-                <a href="https://new-interface-59b14b.zapier.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/todo-lists-olja.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Todo List Olja</h3>
-                <a href="https://olja-toto-list.netlify.app/" class="nes-badge" target="_blank"
-                  rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/Football-live.jpg" alt="projects image" class="projects__img" />
-
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Football Live</h3>
-                <a href="https://footbal-live.vercel.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="projects__card">
-            <img src="../assets/img/goal26.jpg" alt="projects image" class="projects__img" />
-            <div class="projects__modal">
-              <div>
-                <span class="projects__subtitle">Web</span>
-                <h3 class="projects__title">Goal26</h3>
-                <a href="https://goal26-peach.vercel.app/" class="nes-badge" target="_blank" rel="noopener noreferrer">
-                  <span class="is-primary"><i class="ri-link"></i> Visit</span>
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!--=============== SKILLS ===============-->
-        <div class="skills__content grid" data-content id="skills">
-          <div class="skills__area">
-            <h3 class="skills__title">Education</h3>
-
-            <div class="skills__box">
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon trophy is-medium"></i>
-
-                  <div>
-                    <h2 class="skills__name">BIT FRONTEND BOOTCAMP</h2>
-                    <h3 class="skills__level">
-                      BIT Institute of Technology Belgrade
-                    </h3>
-
-                    <span class="skills__level">JavaScript & React</span>
-                    <br />
-                    <span class="skills__level">27.09.2022 - 08.04.2023.</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills__area">
-            <h3 class="skills__title">Certifications</h3>
-            <div class="skills__box">
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon trophy is-medium"></i>
-
-                  <div>
-                    <h2 class="skills__name">
-                      Microsoft Technology Associate
-                    </h2>
-                    <h3 class="skills__level">
-                      Software Development Fundamentals
-                    </h3>
-                    <span class="skills__level">November 9, 2016</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills__area">
-            <h3 class="skills__title">Frontend Developer</h3>
-
-            <div class="skills__box">
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">HTML</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">CSS</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">JavaScript</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">React</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">Bootstrap</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star"></i>
-
-                  <div>
-                    <h3 class="skills__name">Git</h3>
-                    <span class="skills__level">Advanced</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills__area">
-            <h3 class="skills__title">Backend Developer</h3>
-
-            <div class="skills__box">
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon star is-half"></i>
-
-                  <div>
-                    <h3 class="skills__name">PHP</h3>
-                    <span class="skills__level">Basic</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star is-half"></i>
-
-                  <div>
-                    <h3 class="skills__name">MySQL</h3>
-                    <span class="skills__level">Basic</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star is-half"></i>
-
-                  <div>
-                    <h3 class="skills__name">Firebase</h3>
-                    <span class="skills__level">Basic</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="skills__group">
-                <div class="skills__data">
-                  <i class="nes-icon star is-half"></i>
-
-                  <div>
-                    <h3 class="skills__name">Python</h3>
-                    <span class="skills__level">Basic</span>
-                  </div>
-                </div>
-
-                <div class="skills__data">
-                  <i class="nes-icon star is-half"></i>
-
-                  <div>
-                    <h3 class="skills__name">Node Js</h3>
-                    <span class="skills__level">Intermediate</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <!-- My Biography -->
+          <a
+            download=""
+            href="../assets/pdf/Biografija-Ognjen-Gavric.pdf"
+            class="nes-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            type="button"
+          >
+            Download CV <i class="ri-download-line"></i>
+          </a>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!--=============== AREAS SERVED ===============-->
-    <section class="container section" id="areas" style="text-align:center; padding: 2rem 0;">
-      <div class="nes-container with-title is-centered">
-        <p class="title">Areas Served</p>
-        <p style="margin-bottom: 1rem;">I work with clients across Montenegro and the Adriatic region:</p>
-        <p>
-          <strong>Porto Montenegro</strong> &nbsp;·&nbsp;
-          <strong>Tivat ()</strong> &nbsp;·&nbsp;
-          <strong>Kotor</strong> &nbsp;·&nbsp;
-          <strong>Budva</strong> &nbsp;·&nbsp;
-          <strong>Herceg Novi</strong> &nbsp;·&nbsp;
-          <strong>Podgorica</strong> &nbsp;·&nbsp;
-          <strong>Bar</strong> &nbsp;·&nbsp;
-          <strong>Boka Kotorska</strong>
-        </p>
-        <p style="margin-top: 1rem; font-size: 0.85rem;">Remote work available for clients worldwide.</p>
-      </div>
-    </section>
+    <!--=============== MAIN ===============-->
+    <main class="main">
+      <section class="filters container">
+        <!--=============== FILTERS TABS ===============-->
+        <ul class="filters__content">
+          <button
+            class="filters__button filter-tab-active"
+            data-target="#projects"
+          >
+            My Projects <i class="nes-mario"></i>
+          </button>
 
-    <!--=============== CONTACT ME ===============-->
-    <section class="contact container section" id="contact">
-      <div class="nes-container with-title is-centered">
-        <p class="title">Contact Me</p>
-        <form action="https://formsubmit.co/ognjen.gavric@gmail.com" method="POST" id="contact-form">
+          <button class="filters__button" data-target="#skills">
+            Education &amp; Skills <i class="nes-octocat animate"></i>
+          </button>
+        </ul>
 
-          <!-- Honeypot (anti-spam) -->
-          <input type="text" name="_honey" style="display:none">
+        <div class="filters__sections">
+          <!--=============== PROJECTS ===============-->
+          <div
+            class="projects__content grid filters__active"
+            data-content
+            id="projects"
+          >
+            <article class="projects__card message-list">
+              <img
+                src="../assets/img/medico22.png"
+                alt="projects image"
+                class="projects__img"
+              />
 
-          <!-- FormSubmit config -->
-          <input type="hidden" name="_subject" value="New message from Portfolio (English)">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_next" value="https://ognjen.starprofiles.eu/thank-you.html">
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Graphic</span>
+                  <h3 class="projects__title">Medico22</h3>
+                  <a
+                    href="https://www.medico22.at/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
 
-          <div class="nes-field">
-            <label for="name_field">Your Name</label>
-            <input type="text" id="name_field" name="name" class="nes-input" placeholder="Your name" required />
+            <article class="projects__card message-list">
+              <img
+                src="../assets/img/football-positioning-analyzer.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & AI</span>
+                  <h3 class="projects__title">
+                    V1 - AI Football Positioning Analyzer
+                  </h3>
+                  <a
+                    href="https://pro-coach-delta.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card message-list">
+              <img
+                src="../assets/img/football-positioning-analyzer.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & AI</span>
+                  <h3 class="projects__title">V2 - AI Football Tactic Board</h3>
+                  <a
+                    href="https://tactic-board-beige.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card message-list">
+              <img
+                src="../assets/img/fleet-track.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & AI</span>
+                  <h3 class="projects__title">Fleet Tracker</h3>
+                  <a
+                    href="https://fleet-tracker-alpha.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/ai-coach-hero.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web App</span>
+                  <h3 class="projects__title">AI Career Coach</h3>
+                  <a
+                    href="https://ai-career-coach-eta.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/tondo-tivat.jpg"
+                alt="Tondo Tivat luxury apartment website – built by Ognjen Gavrić, web developer Tivat Montenegro"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle"
+                    >Web – Tivat, Montenegro</span
+                  >
+                  <h3 class="projects__title">
+                    Tondo Tivat – Luxury Apartments
+                  </h3>
+                  <a
+                    href="https://tondotivat.starprofiles.eu/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/starprofiles.png"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">STAR Profiles</h3>
+                  <a
+                    href="https://starprofiles.eu/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/freejack-tivat.jpg"
+                alt="Freejack Smart Home website Tivat Montenegro – designed by Ognjen Gavrić web developer"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle"
+                    >Web – Tivat, Montenegro</span
+                  >
+                  <h3 class="projects__title">Freejack – Smart Home Tivat</h3>
+                  <a
+                    href="https://connected-lifestyle.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/Bokeski-Forum-Sun.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Graphic</span>
+                  <h3 class="projects__title">„Bokeški Forum”</h3>
+                  <a
+                    href="https://bokeski-forum.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/vikendica-ML.png"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Graphic</span>
+                  <h3 class="projects__title">Holiday Home "M&L"</h3>
+                  <a
+                    href="https://vikendica.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/nibs.png"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Graphic</span>
+                  <h3 class="projects__title">NIBS d.o.o.</h3>
+                  <a
+                    href="https://nibs.pro/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/hanex-gmbh.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">HANEX GMBH</h3>
+                  <a
+                    href="https://hanex-gmbh.de/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/orkbl.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">ORK "BL"</h3>
+                  <a
+                    href="http://www.skolarukometabl.ba/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/uizznr.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Graphic</span>
+                  <h3 class="projects__title">UIZZNR BL</h3>
+                  <a
+                    href="https://uizznr.com/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/dr-lazarevic.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">
+                    ZU „Prof. dr Aleksandar Lazarević”
+                  </h3>
+                  <a
+                    href="https://dr-lazarevic.com/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/freejack.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Freejack Connected Lifestyle</h3>
+                  <a
+                    href="https://www.freejack.me/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/brossco.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">BrossCo d.o.o.</h3>
+                  <a
+                    href="https://brossco.net/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/teodul.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">"Teodul" Medicinal herbs</h3>
+                  <a
+                    href="https://ljekovitobiljeteodul.com/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/vidrakeramika.png"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Vidra Keramika</h3>
+                  <a
+                    href="https://vidrakeramika.com/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/rcagronet-ba.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Design</span>
+                  <h3 class="projects__title">RC ARGONET</h3>
+                  <a
+                    href="https://rcagronet-ba.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/kast-house.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Design</span>
+                  <h3 class="projects__title">KAST HOUSE</h3>
+                  <a
+                    href="https://kast-house.com/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/veranda-radio.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web & Design</span>
+                  <h3 class="projects__title">Veranda Radio</h3>
+                  <a
+                    href="https://veranda-radio.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/eat-n-split.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Eat n' Split App</h3>
+                  <a
+                    href="https://eat-n-split-olja.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/travel-app.png"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Travel App - notes</h3>
+                  <a
+                    href="https://putna-lista.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/the-wild-oasis.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">
+                    MNE The Wild Oasis - dashboard
+                  </h3>
+                  <a
+                    href="https://mne-the-wild-oasis.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/Chatbot-Olja-Zap.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Chatbot Olja</h3>
+                  <a
+                    href="https://new-interface-59b14b.zapier.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/todo-lists-olja.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Todo List Olja</h3>
+                  <a
+                    href="https://olja-toto-list.netlify.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/Football-live.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Football Live</h3>
+                  <a
+                    href="https://footbal-live.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/goal26.jpg"
+                alt="projects image"
+                class="projects__img"
+              />
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">Goal26</h3>
+                  <a
+                    href="https://goal26-peach.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="projects__card">
+              <img
+                src="../assets/img/ai-office-audit-center.png"
+                alt="AI Office Audit Center project"
+                class="projects__img"
+              />
+              <div class="projects__modal">
+                <div>
+                  <span class="projects__subtitle">Web</span>
+                  <h3 class="projects__title">AI Office Audit Center</h3>
+                  <a
+                    href="https://ai-office-audit-center.vercel.app/"
+                    class="nes-badge"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="is-primary"
+                      ><i class="ri-link"></i> Visit</span
+                    >
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
 
-          <div class="nes-field">
-            <label for="email_field">Your Email</label>
-            <input type="email" id="email_field" name="email" class="nes-input" placeholder="your@email.com" required />
-          </div>
+          <!--=============== SKILLS ===============-->
+          <div class="skills__content grid" data-content id="skills">
+            <div class="skills__area">
+              <h3 class="skills__title">Education</h3>
 
-          <div class="nes-field">
-            <label for="textarea_field">Message</label>
-            <textarea id="textarea_field" name="message" class="nes-textarea"
-              placeholder="Tell me about your project..." required></textarea>
-          </div>
+              <div class="skills__box">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon trophy is-medium"></i>
 
-          <br />
-          <button type="submit" class="nes-btn is-primary">Send Message</button>
-        </form>
-      </div>
+                    <div>
+                      <h2 class="skills__name">BIT FRONTEND BOOTCAMP</h2>
+                      <h3 class="skills__level">
+                        BIT Institute of Technology Belgrade
+                      </h3>
 
-      <!-- Success Dialog -->
-      <dialog class="nes-dialog is-rounded" id="success-dialog">
-        <form method="dialog">
-          <p class="title">Success!</p>
-          <p>Your message was sent successfully!</p>
-          <menu class="dialog-menu">
-            <button class="nes-btn is-primary">OK</button>
-          </menu>
-        </form>
-      </dialog>
-    </section>
+                      <span class="skills__level">JavaScript & React</span>
+                      <br />
+                      <span class="skills__level"
+                        >27.09.2022 - 08.04.2023.</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-    <!--=============== SOFASCORE STANDINGS ===============-->
-    <section class="standings container section" id="standings">
-      <div class="football-container nes-container with-title is-centered">
-        <p class="title">Football Standings</p>
-        <div class="standings__grid grid" style="gap: 2rem;">
-          <!-- Montenegro 1. CFL -->
-          <div>
-            <iframe id="sofa-standings-embed-4689-78078"
-              src="https://widgets.sofascore.com/embed/tournament/4689/season/78078/standings/1.%20CFL%2025%2F26?widgetTitle=1.%20CFL%2025%2F26&amp;showCompetitionLogo=true"
-              style="height:723px!important;max-width:768px!important;width:100%!important;" frameborder="0"
-              scrolling="no"></iframe>
-          </div>
+            <div class="skills__area">
+              <h3 class="skills__title">Certifications</h3>
+              <div class="skills__box">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon trophy is-medium"></i>
 
-          <!-- Serbia Superliga -->
-          <div>
-            <iframe frameborder="0" id="sofa-standings-embed-1107-76909" scrolling="no"
-              src="https://widgets.sofascore.com/embed/tournament/1107/season/76909/standings?widgetTitle=Superliga+Srbije&amp;showCompetitionLogo=true&amp;widgetTheme=light"
-              style="height:963px!important;max-width:768px!important;width:100%!important;"></iframe>
-          </div>
+                    <div>
+                      <h2 class="skills__name">
+                        Microsoft Technology Associate
+                      </h2>
+                      <h3 class="skills__level">
+                        Software Development Fundamentals
+                      </h3>
+                      <span class="skills__level">November 9, 2016</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-          <!-- Bosnia WWin Liga BiH -->
-          <div>
-            <iframe id="sofa-standings-embed-2557-77355"
-              src="https://widgets.sofascore.com/embed/tournament/2557/season/77355/standings/Premijer%20Liga%2025%2F26?widgetTitle=Premijer%20Liga%2025%2F26&amp;showCompetitionLogo=true"
-              style="height:723px!important;max-width:768px!important;width:100%!important;" frameborder="0"
-              scrolling="no"></iframe>
-          </div>
+            <div class="skills__area">
+              <h3 class="skills__title">Frontend Developer</h3>
 
-          <!-- Croatia HNL -->
-          <div>
-            <iframe frameborder="0" id="sofa-standings-embed-48-76980" scrolling="no"
-              src="https://widgets.sofascore.com/embed/tournament/48/season/76980/standings?widgetTitle=HNL&amp;showCompetitionLogo=true&amp;widgetTheme=light"
-              style="width:100%!important; height:723px!important;max-width:768px!important;" data-checked="true"
-              data-filter-checked="true"></iframe>
+              <div class="skills__box">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">HTML</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">CSS</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">JavaScript</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">React</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">Bootstrap</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star"></i>
+
+                    <div>
+                      <h3 class="skills__name">Git</h3>
+                      <span class="skills__level">Advanced</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skills__area">
+              <h3 class="skills__title">Backend Developer</h3>
+
+              <div class="skills__box">
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon star is-half"></i>
+
+                    <div>
+                      <h3 class="skills__name">PHP</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star is-half"></i>
+
+                    <div>
+                      <h3 class="skills__name">MySQL</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star is-half"></i>
+
+                    <div>
+                      <h3 class="skills__name">Firebase</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="skills__group">
+                  <div class="skills__data">
+                    <i class="nes-icon star is-half"></i>
+
+                    <div>
+                      <h3 class="skills__name">Python</h3>
+                      <span class="skills__level">Basic</span>
+                    </div>
+                  </div>
+
+                  <div class="skills__data">
+                    <i class="nes-icon star is-half"></i>
+
+                    <div>
+                      <h3 class="skills__name">Node Js</h3>
+                      <span class="skills__level">Intermediate</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <!--=============== FOOTER ===============-->
-  <footer class="footer container">
-    <span class="footer__copy">
-      <script>
-        document.write(new Date().getFullYear());
-      </script>
-      &#169; Ognjen Olja Gavric. All rights reserved.
-    </span>
-  </footer>
+      <!--=============== AREAS SERVED ===============-->
+      <section
+        class="container section"
+        id="areas"
+        style="text-align: center; padding: 2rem 0"
+      >
+        <div class="nes-container with-title is-centered">
+          <p class="title">Areas Served</p>
+          <p style="margin-bottom: 1rem">
+            I work with clients across Montenegro and the Adriatic region:
+          </p>
+          <p>
+            <strong>Porto Montenegro</strong> &nbsp;·&nbsp;
+            <strong>Tivat ()</strong> &nbsp;·&nbsp;
+            <strong>Kotor</strong> &nbsp;·&nbsp;
+            <strong>Budva</strong> &nbsp;·&nbsp;
+            <strong>Herceg Novi</strong> &nbsp;·&nbsp;
+            <strong>Podgorica</strong> &nbsp;·&nbsp;
+            <strong>Bar</strong> &nbsp;·&nbsp;
+            <strong>Boka Kotorska</strong>
+          </p>
+          <p style="margin-top: 1rem; font-size: 0.85rem">
+            Remote work available for clients worldwide.
+          </p>
+        </div>
+      </section>
 
-  <!--=============== SCROLLREVEAL ===============-->
-  <script src="../assets/js/scrollreveal.min.js"></script>
+      <!--=============== CONTACT ME ===============-->
+      <section class="contact container section" id="contact">
+        <div class="nes-container with-title is-centered">
+          <p class="title">Contact Me</p>
+          <form
+            action="https://formsubmit.co/ognjen.gavric@gmail.com"
+            method="POST"
+            id="contact-form"
+          >
+            <!-- Honeypot (anti-spam) -->
+            <input type="text" name="_honey" style="display: none" />
 
-  <!--=============== MAIN JS ===============-->
-  <script src="../assets/js/main.js"></script>
+            <!-- FormSubmit config -->
+            <input
+              type="hidden"
+              name="_subject"
+              value="New message from Portfolio (English)"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="true" />
+            <input
+              type="hidden"
+              name="_next"
+              value="https://ognjen.starprofiles.eu/thank-you.html"
+            />
 
-  <!--=============== CHAT BOT ===============-->
-</body>
+            <div class="nes-field">
+              <label for="name_field">Your Name</label>
+              <input
+                type="text"
+                id="name_field"
+                name="name"
+                class="nes-input"
+                placeholder="Your name"
+                required
+              />
+            </div>
 
+            <div class="nes-field">
+              <label for="email_field">Your Email</label>
+              <input
+                type="email"
+                id="email_field"
+                name="email"
+                class="nes-input"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+
+            <div class="nes-field">
+              <label for="textarea_field">Message</label>
+              <textarea
+                id="textarea_field"
+                name="message"
+                class="nes-textarea"
+                placeholder="Tell me about your project..."
+                required
+              ></textarea>
+            </div>
+
+            <br />
+            <button type="submit" class="nes-btn is-primary">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Dialog -->
+        <dialog class="nes-dialog is-rounded" id="success-dialog">
+          <form method="dialog">
+            <p class="title">Success!</p>
+            <p>Your message was sent successfully!</p>
+            <menu class="dialog-menu">
+              <button class="nes-btn is-primary">OK</button>
+            </menu>
+          </form>
+        </dialog>
+      </section>
+
+      <!--=============== SOFASCORE STANDINGS ===============-->
+      <section class="standings container section" id="standings">
+        <div class="football-container nes-container with-title is-centered">
+          <p class="title">Football Standings</p>
+          <div class="standings__grid grid" style="gap: 2rem">
+            <!-- Montenegro 1. CFL -->
+            <div>
+              <iframe
+                id="sofa-standings-embed-4689-78078"
+                src="https://widgets.sofascore.com/embed/tournament/4689/season/78078/standings/1.%20CFL%2025%2F26?widgetTitle=1.%20CFL%2025%2F26&amp;showCompetitionLogo=true"
+                style="
+                  height: 723px !important;
+                  max-width: 768px !important;
+                  width: 100% !important;
+                "
+                frameborder="0"
+                scrolling="no"
+              ></iframe>
+            </div>
+
+            <!-- Serbia Superliga -->
+            <div>
+              <iframe
+                frameborder="0"
+                id="sofa-standings-embed-1107-76909"
+                scrolling="no"
+                src="https://widgets.sofascore.com/embed/tournament/1107/season/76909/standings?widgetTitle=Superliga+Srbije&amp;showCompetitionLogo=true&amp;widgetTheme=light"
+                style="
+                  height: 963px !important;
+                  max-width: 768px !important;
+                  width: 100% !important;
+                "
+              ></iframe>
+            </div>
+
+            <!-- Bosnia WWin Liga BiH -->
+            <div>
+              <iframe
+                id="sofa-standings-embed-2557-77355"
+                src="https://widgets.sofascore.com/embed/tournament/2557/season/77355/standings/Premijer%20Liga%2025%2F26?widgetTitle=Premijer%20Liga%2025%2F26&amp;showCompetitionLogo=true"
+                style="
+                  height: 723px !important;
+                  max-width: 768px !important;
+                  width: 100% !important;
+                "
+                frameborder="0"
+                scrolling="no"
+              ></iframe>
+            </div>
+
+            <!-- Croatia HNL -->
+            <div>
+              <iframe
+                frameborder="0"
+                id="sofa-standings-embed-48-76980"
+                scrolling="no"
+                src="https://widgets.sofascore.com/embed/tournament/48/season/76980/standings?widgetTitle=HNL&amp;showCompetitionLogo=true&amp;widgetTheme=light"
+                style="
+                  width: 100% !important;
+                  height: 723px !important;
+                  max-width: 768px !important;
+                "
+                data-checked="true"
+                data-filter-checked="true"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--=============== FOOTER ===============-->
+    <footer class="footer container">
+      <span class="footer__copy">
+        <script>
+          document.write(new Date().getFullYear());
+        </script>
+        &#169; Ognjen Olja Gavric. All rights reserved.
+      </span>
+    </footer>
+
+    <!--=============== SCROLLREVEAL ===============-->
+    <script src="../assets/js/scrollreveal.min.js"></script>
+
+    <!--=============== MAIN JS ===============-->
+    <script src="../assets/js/main.js"></script>
+
+    <!--=============== CHAT BOT ===============-->
+  </body>
 </html>
